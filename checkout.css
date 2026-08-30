@@ -1,0 +1,271 @@
+/* ============================================
+   VEXORA — Checkout Page Styles
+   (Form, order summary, payment)
+   ============================================ */
+
+/* ---------- Checkout Layout ---------- */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  margin: 24px 0 48px;
+}
+
+/* ---------- Checkout Form ---------- */
+.checkout-form {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.checkout-form .form-section {
+  margin-bottom: 28px;
+}
+.checkout-form .form-section:last-child {
+  margin-bottom: 0;
+}
+
+.checkout-form .form-section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.checkout-form .form-section-title i {
+  color: var(--primary);
+}
+
+.checkout-form .form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.checkout-form .form-row:last-child {
+  margin-bottom: 0;
+}
+
+.checkout-form .form-group {
+  flex: 1;
+  min-width: 180px;
+}
+.checkout-form .form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+}
+.checkout-form .form-group .form-control {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-family: var(--font);
+  transition: border var(--transition), background 0.2s;
+  color: var(--text-main);
+  outline: none;
+}
+.checkout-form .form-group .form-control:focus {
+  border-color: var(--primary);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 4px rgba(55, 48, 163, 0.06);
+}
+.checkout-form .form-group .form-control::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+.checkout-form .form-group textarea.form-control {
+  resize: vertical;
+  min-height: 70px;
+}
+.checkout-form .form-group select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  background-size: 16px;
+}
+
+/* Payment Methods */
+.payment-methods {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.payment-method {
+  flex: 1;
+  min-width: 120px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #e2e8f0;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .payment-method {
+  border-color: #334155;
+}
+.payment-method:hover {
+  border-color: var(--secondary);
+}
+.payment-method.active {
+  border-color: var(--primary);
+  background: rgba(55, 48, 163, 0.04);
+  color: var(--primary);
+}
+[data-theme="dark"] .payment-method.active {
+  background: rgba(55, 48, 163, 0.12);
+}
+.payment-method i {
+  display: block;
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+/* ---------- Order Summary ---------- */
+.order-summary {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  align-self: start;
+  position: sticky;
+  top: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.order-summary h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.order-summary .summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+.order-summary .summary-item:last-of-type {
+  border-bottom: none;
+}
+
+.order-summary .summary-item .amount {
+  font-weight: 600;
+}
+.order-summary .summary-item .discount-amount {
+  color: var(--success);
+}
+
+.order-summary .summary-item.total {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--text-main);
+  padding-top: 14px;
+  border-top: 2px solid rgba(0, 0, 0, 0.06);
+  margin-top: 4px;
+}
+.order-summary .summary-item.total .amount {
+  color: var(--primary);
+}
+
+.order-summary .order-items-preview {
+  margin: 12px 0 16px;
+}
+.order-summary .order-items-preview .preview-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.order-summary .order-items-preview .preview-item .qty {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.place-order-btn {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 60px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.15s;
+  margin-top: 16px;
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.place-order-btn:hover {
+  background: var(--secondary);
+  transform: scale(1.01);
+}
+.place-order-btn:active {
+  transform: scale(0.98);
+}
+
+.order-summary .secure-note {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+.order-summary .secure-note i {
+  color: var(--success);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .order-summary {
+    position: static;
+  }
+  .checkout-form .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .payment-methods {
+    flex-direction: column;
+  }
+  .payment-method {
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-form {
+    padding: 20px 16px;
+  }
+  .order-summary {
+    padding: 18px 16px;
+  }
+  .checkout-form .form-section-title {
+    font-size: 1rem;
+  }
+  .place-order-btn {
+    font-size: 1rem;
+    padding: 14px;
+  }
+}

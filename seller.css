@@ -1,0 +1,271 @@
+/* ============================================
+   VEXORA — Seller Dashboard Styles
+   (Sidebar, stats, tables, store management)
+   ============================================ */
+
+/* ---------- Seller Layout ---------- */
+.seller-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  margin: 28px 0 48px;
+}
+
+/* ---------- Seller Sidebar ---------- */
+.seller-sidebar {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow);
+  align-self: start;
+  position: sticky;
+  top: 90px;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.seller-sidebar .store-badge {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  margin-bottom: 16px;
+}
+.seller-sidebar .store-badge .store-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.seller-sidebar .store-badge .store-role {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.seller-sidebar .nav-list {
+  list-style: none;
+}
+.seller-sidebar .nav-list li {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.seller-sidebar .nav-list li:hover {
+  background: rgba(55, 48, 163, 0.06);
+  color: var(--primary);
+}
+.seller-sidebar .nav-list li.active {
+  background: rgba(55, 48, 163, 0.06);
+  color: var(--primary);
+}
+[data-theme="dark"] .seller-sidebar .nav-list li:hover,
+[data-theme="dark"] .seller-sidebar .nav-list li.active {
+  background: rgba(55, 48, 163, 0.12);
+}
+.seller-sidebar .nav-list li i {
+  width: 20px;
+  text-align: center;
+}
+.seller-sidebar .nav-list li .badge {
+  margin-right: auto;
+}
+
+/* ---------- Seller Stats ---------- */
+.seller-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.seller-stat {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  border-right: 4px solid var(--primary);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+.seller-stat .label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.seller-stat .value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.seller-stat .change {
+  font-size: 0.8rem;
+  color: var(--success);
+}
+.seller-stat .change.down {
+  color: var(--error);
+}
+.seller-stat .change.warning {
+  color: var(--warning);
+}
+
+/* ---------- Seller Tables ---------- */
+.seller-table-wrap {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+.seller-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 600px;
+}
+.seller-table-wrap th {
+  text-align: right;
+  padding: 12px 8px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+.seller-table-wrap td {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+  vertical-align: middle;
+}
+.seller-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+
+/* Product cell with icon */
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.product-cell .product-icon {
+  width: 40px;
+  height: 40px;
+  background: #f1f5f9;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .product-cell .product-icon {
+  background: #1E293B;
+}
+.product-cell .product-sku {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Seller Form (add/edit product, settings) ---------- */
+.seller-form-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+.seller-form-card .form-section {
+  margin-bottom: 24px;
+}
+.seller-form-card .form-section:last-child {
+  margin-bottom: 0;
+}
+
+.seller-form-card .file-upload-area {
+  border: 2px dashed var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+}
+.seller-form-card .file-upload-area:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.seller-form-card .file-upload-area i {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+.seller-form-card .file-upload-area input {
+  display: none;
+}
+
+/* ---------- Seller Danger Zone ---------- */
+.danger-zone {
+  border-right: 4px solid var(--error);
+  padding-right: 16px;
+}
+.danger-zone h3 {
+  color: var(--error);
+}
+.danger-zone .btn-danger-outline {
+  background: transparent;
+  border: 1.5px solid var(--error);
+  color: var(--error);
+  padding: 10px 24px;
+  border-radius: 60px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font);
+}
+.danger-zone .btn-danger-outline:hover {
+  background: var(--error);
+  color: #fff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .seller-grid {
+    grid-template-columns: 1fr;
+  }
+  .seller-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .seller-sidebar .store-badge {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .seller-sidebar .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .seller-sidebar .nav-list li {
+    padding: 8px 14px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .seller-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .seller-stat .value {
+    font-size: 1.4rem;
+  }
+  .seller-form-card {
+    padding: 20px 16px;
+  }
+}
